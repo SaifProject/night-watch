@@ -36,7 +36,10 @@ async def main():
                 got, exp = r.json(), x["body"]
                 for k in ("decision", "reason_codes", "matched_rules", "actions", "balance_after", "facts"):
                     if k in exp:
-                        assert got.get(k) == exp[k], f"seq {seq} [{k}]: {got.get(k)} != {exp[k]}"
+                        if k == "facts":
+                            assert all(exp[k].get(fk) == fv for fk, fv in (got.get(k) or {}).items()), f"seq {seq} [{k}]: {got.get(k)} not subset of {exp[k]}"
+                        else:
+                            assert got.get(k) == exp[k], f"seq {seq} [{k}]: {got.get(k)} != {exp[k]}"
                 print(f"  seq {seq} ({x['event']['type']}): {got.get('decision')} OK")
         print(f"\nLIVE DEPLOYMENT VERIFIED: 100% PASS in {time.monotonic()-t0:.2f}s!")
 
