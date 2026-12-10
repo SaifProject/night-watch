@@ -1,4 +1,4 @@
-import logging
+﻿import logging
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
@@ -18,6 +18,11 @@ else:
     from app.models import stub_process as _process
 
 sequencer.set_processor(_process)
+
+
+@app.get("/")
+async def root():
+    return {"service": "night-watch", "status": "ok"}
 
 
 @app.get("/health")
