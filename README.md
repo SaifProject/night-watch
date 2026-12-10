@@ -20,4 +20,4 @@ FastAPI service implementing Byte City Bank's Night Watch fraud decision engine.
     python scripts/replay_live.py https://<your-deployed-url>
 
 ## AI Tool Disclosure
-AI coding assistants (Gemini and Claude) were used during development for architecture planning, code generation, and test debugging. At runtime, the service uses the Gemini API (`gemini-3-flash-preview` with `gemini-3.5-flash-lite` fallback) exclusively to compile natural-language rules on `SESSION_START` and `RULES_UPDATE`.
+AI coding assistants (Gemini, Claude, and DeepSeek) were used during development for architecture planning, code generation, and test debugging. At runtime, the service uses the Gemini API (`gemini-3-flash-preview` with `gemini-3.5-flash-lite` fallback) exclusively to compile natural-language rules on `SESSION_START` and `RULES_UPDATE`.
